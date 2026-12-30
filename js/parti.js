@@ -74,7 +74,7 @@ class Oda {
   kapat() { if (this.kapandi) return; this.yolla({ k: this.kurucu ? 'kapandi' : 'gitti' }); this.kapandi = true; setTimeout(() => { this.birak && this.birak(); this.o && this.o.leave().catch(() => { }); }, 400); }
 }
 let yol; // hangi yol açık? {tur, yeni}
-export const yolBul = () => yol ||= (async () => { if (await Rtc.var_()) return { tur: 'rtc', yeni: () => new Rtc() }; const R = await Oda.var_(); if (R) return { tur: 'oda', yeni: () => new Oda(R) }; if (!window.claude && !/claude/.test(location.hostname) && Pj.var_()) return { tur: 'pj', yeni: () => new Pj() }; yol = null; return null; })();
+export const yolBul = () => yol ||= (async () => { if (/\.github\.io$/.test(location.hostname) && Pj.var_()) return { tur: 'pj', yeni: () => new Pj() }; if (await Rtc.var_()) return { tur: 'rtc', yeni: () => new Rtc() }; const R = await Oda.var_(); if (R) return { tur: 'oda', yeni: () => new Oda(R) }; if (!window.claude && !/claude/.test(location.hostname) && Pj.var_()) return { tur: 'pj', yeni: () => new Pj() }; yol = null; return null; })();
 // ---------- parti ----------
 export class Parti {
   constructor(o) { this.o = o; this.uye = []; this.mod = 'vs'; this.esli = false; this.sev = 1; this.skor = {}; this.no = 0; this.kapandi = false; }
